@@ -404,6 +404,8 @@ Contributions are welcome in the sense that GitHub will not physically prevent t
 
 The full rules are in [CONTRIBUTING.md](CONTRIBUTING.md). Read it. It will not help.
 
+Behaviour is governed by the [Code of Conduct](CODE_OF_CONDUCT.md), which is enforced by a stapler.
+
 - Pull requests must include tests. They will still not be merged.
 - Issues must include a reproduction. They will still not be read.
 - AI-generated contributions are accepted. Everything here already is.
