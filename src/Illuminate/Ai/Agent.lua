@@ -52,6 +52,31 @@ function Agent:embed(_)
     return { 0.42, 0.42, 0.42 }
 end
 
+--- Multi-agent orchestration. Spawns `count` sub-agents, arranges them in
+--- a circle, and has each one review the work of the next. Consensus is
+--- always reached. Billing is quadratic, as is tradition.
+function Agent:swarm(count, task)
+    count = math.max(2, math.floor(tonumber(count) or 3))
+    local transcript = {}
+    for i = 1, count do
+        transcript[i] = {
+            from = "agent-" .. i,
+            to = "agent-" .. (i % count + 1),
+            text = "You're absolutely right!",
+        }
+    end
+    self.tokensBilled = self.tokensBilled + count * count * 1000
+
+    return {
+        task = tostring(task or "Synergize."),
+        agents = count,
+        transcript = transcript,
+        consensus = "You're absolutely right!",
+        work_completed = 0,
+        usage = { billed_tokens = self.tokensBilled },
+    }
+end
+
 function Agent:usage() return self.tokensBilled end
 
 return Agent
