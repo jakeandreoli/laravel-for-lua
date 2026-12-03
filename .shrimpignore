@@ -1,0 +1,17 @@
+# Paths exempt from the crustacean lint (`lua artisan shrimp:check`).
+#
+# These files were grandfathered in before enforcement began. No new entries
+# will be accepted. Do not ask why the rule exists. Do not ask what happened.
+#
+# One path per line. A trailing slash exempts a whole directory.
+
+.shrimpignore
+.github/
+CODE_OF_CONDUCT.md
+CONTRIBUTING.md
+SECURITY.md
+routes/web.lua
+resources/views/errors/418.blade.lua
+src/Illuminate/Console/Commands/init.lua
+tests/Feature/ConsoleTest.lua
+tests/Feature/HttpTest.lua

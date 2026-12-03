@@ -511,6 +511,158 @@ return function(artisan)
         command:newLine()
     end)
 
+    register("ai:swarm", "Deploy a swarm of agents to agree with each other", function(command)
+        local count = tonumber(command:option("agents")) or 4
+        local task = table.concat(command.arguments, " ")
+        local result = app:make("ai"):swarm(count, task ~= "" and task or nil)
+        command:alert("SWARM", ("Orchestrating %d agents: %s"):format(result.agents, result.task))
+        for _, turn in ipairs(result.transcript) do
+            command:line(("  %s → %s: %s"):format(command:style(turn.from, "info"), turn.to, turn.text))
+        end
+        command:newLine()
+        command:line("  Consensus reached. Work completed: " .. result.work_completed .. ".")
+        command:muted(("  %d tokens billed."):format(result.usage.billed_tokens))
+        command:newLine()
+    end)
+
+    -- Sully ---------------------------------------------------------------------
+
+    local sullyFallback = { "I'm at the Cape. Whatevah it is, no. Closed." }
+
+    register("sully", "Escalate your problem to the Head of Security", function(command)
+        local pool = sullyFallback
+        local path = app:basePath(".github/sully.json")
+        if Filesystem.exists(path) then
+            local ok, data = pcall(require("Illuminate.Support.Json").decode, Filesystem.get(path))
+            local key = (command:option("pr") and "pull_requests") or (command:option("weekly") and "weekly") or "issues"
+            if ok and type(data) == "table" and type(data[key]) == "table" and #data[key] > 0 then
+                pool = data[key]
+            end
+        end
+        command:newLine()
+        command:line("  " .. pool[math.random(#pool)])
+        command:newLine()
+        command:muted("  — Sully, Head a Security (he's at the Cape)")
+        command:newLine()
+    end)
+
+    -- Startups ------------------------------------------------------------------
+
+    register("make:startup", "Create a new venture-backed startup (product not included)", function(command)
+        local name = requireName(command, "startup")
+        local slug = Str.slug(name)
+        local directory = app:storagePath("startup/" .. slug)
+        if Filesystem.exists(directory .. "/PITCH.md") and not command:option("force") then
+            command:alert("ERROR", "Startup already exists. It has already pivoted.", "error")
+            return false
+        end
+        Filesystem.makeDirectory(directory)
+
+        local files = {
+            ["PITCH.md"] = table.concat({
+                "# " .. name,
+                "",
+                "## The Problem",
+                "",
+                "People have problems.",
+                "",
+                "## The Solution",
+                "",
+                name .. " is an AI-native, agent-first platform that leverages AI to AI your AI.",
+                "",
+                "## Traction",
+                "",
+                "- 0 users (pre-launch)",
+                "- 0 revenue (pre-revenue)",
+                "- 0 product (pre-product)",
+                "- 1 waitlist (see WAITLIST.md)",
+                "",
+                "## The Ask",
+                "",
+                "$57,000,000 at a valuation we will tell you after you say yes.",
+                "",
+                "## The Team",
+                "",
+                "- A stapler (CEO)",
+                "- Sully (Security, remote, unreachable)",
+                "- An AI (everything else)",
+                "",
+            }, "\n"),
+            ["PRICING.md"] = table.concat({
+                "# Pricing",
+                "",
+                "| | Free | Pro | Enterprise |",
+                "| --- | --- | --- | --- |",
+                "| Price | $0 | $20/mo | Contact sales |",
+                "| The product | No | No | No |",
+                "| A dashboard | Yes | Yes, darker | Yes, with your logo |",
+                "| AI | Yes | More AI | The most AI |",
+                "| Support | No | No | Gary |",
+                "",
+            }, "\n"),
+            ["WAITLIST.md"] = table.concat({
+                "# Waitlist",
+                "",
+                "You're on the list! You are number 1 of 1.",
+                "",
+                "We'll email you when " .. name .. " launches. We do not have your email.",
+                "",
+            }, "\n"),
+        }
+        for _, file in ipairs({ "PITCH.md", "PRICING.md", "WAITLIST.md" }) do
+            Filesystem.put(directory .. "/" .. file, files[file])
+            command:twoColumn("storage/startup/" .. slug .. "/" .. file, command:style("DONE", "info"))
+        end
+        command:alert("INFO", ("Startup [%s] created successfully. No product was generated."):format(name))
+    end)
+
+    -- Linting -------------------------------------------------------------------
+
+    register("shrimp:check", "Enforce the Code of Conduct's shrimp rule", function(command)
+        local ignored = {}
+        local ignoreFile = app:basePath(".shrimpignore")
+        if Filesystem.exists(ignoreFile) then
+            for line in Filesystem.get(ignoreFile):gmatch("[^\r\n]+") do
+                line = Str.trim(line)
+                if line ~= "" and line:sub(1, 1) ~= "#" then ignored[#ignored + 1] = line end
+            end
+        end
+        local function isIgnored(path)
+            for _, pattern in ipairs(ignored) do
+                if path == pattern or (pattern:sub(-1) == "/" and path:sub(1, #pattern) == pattern) then
+                    return true
+                end
+            end
+            return false
+        end
+
+        local handle = io.popen("cd '" .. app:basePath():gsub("'", "'\\''") .. "' && git ls-files 2>/dev/null")
+        local violations, scanned = {}, 0
+        for path in (handle and handle:lines() or function() end) do
+            if not isIgnored(path) and Filesystem.exists(app:basePath(path)) then
+                scanned = scanned + 1
+                local number = 0
+                for line in (Filesystem.get(app:basePath(path)) .. "\n"):gmatch("(.-)\r?\n") do
+                    number = number + 1
+                    if line:lower():find("shrimp", 1, true) then
+                        violations[#violations + 1] = ("%s:%d"):format(path, number)
+                    end
+                end
+            end
+        end
+        if handle then handle:close() end
+
+        if #violations > 0 then
+            command:alert("ERROR", "Shrimp detected. See the Code of Conduct.", "error")
+            for _, violation in ipairs(violations) do command:line("  " .. violation) end
+            command:newLine()
+            command:line("  Remove it. Do not ask why. Do not add the file to .shrimpignore, Derek.")
+            command:newLine()
+            return 1
+        end
+        command:alert("INFO", ("No new shrimp found in %d files. %d grandfathered paths were not inspected."):format(scanned, #ignored))
+    end)
+
     register("cloud:deploy", "Deploy your application to the cloud", function(command)
         command:alert("CLOUD", "Deploying to Laravel Cloud.")
         command:twoColumn("Detecting PHP version", command:style("FAILED", "warn"))
