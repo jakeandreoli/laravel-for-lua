@@ -27,6 +27,11 @@ jobs:
       - name: Generate application key
         run: lua artisan key:generate
 
+      - name: Enforce the Code of Conduct
+        env:
+          NO_COLOR: "1"
+        run: lua artisan shrimp:check
+
       - name: Run tests
         env:
           NO_COLOR: "1"
