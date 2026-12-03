@@ -10,13 +10,13 @@
 <img src="https://img.shields.io/badge/maintained-no-critical?style=flat-square" alt="Maintained: no">
 <img src="https://img.shields.io/badge/code%20read%20by%20owner-0%20lines-lightgrey?style=flat-square" alt="Code read by owner: 0 lines">
 <img src="https://img.shields.io/badge/written%20by-an%20AI%2C%20obviously-blueviolet?style=flat-square" alt="Written by: an AI, obviously">
-<img src="https://img.shields.io/badge/tests-153%20passing-success?style=flat-square" alt="Tests: 153 passing">
+<a href="https://github.com/jakeandreoli/laravel-for-lua/actions/workflows/tests.yml"><img src="https://img.shields.io/github/actions/workflow/status/jakeandreoli/laravel-for-lua/tests.yml?branch=main&style=flat-square&label=tests" alt="Tests"></a>
 <img src="https://img.shields.io/badge/lamborghinis-0-orange?style=flat-square" alt="Lamborghinis: 0">
 </p>
 
 **Routing, Eloquent, Blade, migrations and Artisan. Reimplemented in Lua. By a chatbot. For nobody.**
 
-[Disclosures](#-mandatory-disclosures) · [Benchmarks](#-performance-versus-real-laravel) · [Install](#-getting-started) · [What Works](#-what-actually-works) · [Roadmap](#-the-roadmap-nobody-asked-for) · [FAQ](#-frequently-asked-questions)
+[Disclosures](#-mandatory-disclosures) · [Benchmarks](#-performance-versus-real-laravel) · [Install](#-getting-started) · [What Works](#-what-actually-works) · [Roadmap](#-the-roadmap-nobody-asked-for) · [FAQ](#-frequently-asked-questions) · [Contributing](CONTRIBUTING.md)
 
 <br><br>
 
@@ -401,6 +401,8 @@ PHP.
 ## 🤝 Contributing
 
 Contributions are welcome in the sense that GitHub will not physically prevent them.
+
+The full rules are in [CONTRIBUTING.md](CONTRIBUTING.md). Read it. It will not help.
 
 - Pull requests must include tests. They will still not be merged.
 - Issues must include a reproduction. They will still not be read.
