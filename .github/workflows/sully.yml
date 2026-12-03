@@ -10,6 +10,7 @@ on:
     types: [opened, reopened]
 
 permissions:
+  contents: read
   issues: write
   pull-requests: write
 
@@ -18,71 +19,64 @@ jobs:
     runs-on: ubuntu-24.04
 
     steps:
-      - name: Sully handles it
+      - name: Welcome, mark stale, and let Sully handle it
         uses: actions/github-script@v7
         with:
           script: |
-            const messages = [
-              "Kid. Kid. I'm at the Cape. I got one bah a service and ya usin' it on *this*? Closed.",
-              "I read the title. That's all ya gettin'. I ain't readin' the rest, I ain't a fuckin' librarian. Closed.",
-              "Oh no. A bug. In the joke framework. Somebody call the fuckin' mayah. Closed.",
-              "Ya know who maintains this? Nobody. Ya know who's on call? Me. Ya know wheah I am? Not heah. Closed.",
-              "I showed this to Paulie down the packie. He said \"what the fuck is a Lua\" and threw me out. That's ya triage. Closed.",
-              "Listen, I'd love to help, I really would, but the Sox ah on and I don't give a shit. Closed.",
-              "Did ya try PHP? No? Go try PHP. Don't come back. Closed.",
-              "My nana could a found this bug and she's been dead since '09. Ya ain't special. Closed.",
-              "I'm gonna be honest with ya, pal, I closed this befoah I opened it. Closed.",
-              "Wicked good write-up. Real thorough. Nobody's evah gonna read it. Closed.",
-              "Ya openin' issues on a repo the ownah nevah read. Think about that. Take ya time. Closed.",
-              "The staplah says no. I don't argue with the staplah. Last guy who argued with the staplah was Derek. Closed.",
-              "Was this about shrimp? I ain't checkin'. If it was about shrimp ya dead to me. Closed.",
-              "I'm on a boat. It ain't my boat. It ain't Gary's boat neithah. Don't worry about whose boat. Closed.",
-              "Lemme get this straight. A robot wrote it, nobody read it, and ya surprised it's busted? Closed, ya fuckin' genius.",
-              "I'll look at it aftah the game. Which game? All of 'em. Forevah. Closed.",
-              "Good news, I escalated it. Bad news, I escalated it to my cah, and my cah don't care. Closed.",
-              "Ya want a fix? Fork it. It's MIT. Knock yaself out, ya freeloadin' bastahd. Closed.",
-              "I ain't sayin' it's a skill issue. I'm *thinkin'* it real loud, though. Closed.",
-              "Arrays staht at one. I don't make the rules. I don't even read the rules. Closed.",
-              "Ya got the wrong guy. I just found the pahkin' lot. That's my whole contribution. Closed.",
-              "Thanks for ya repoht. It has been filed in the hahbah. Closed.",
-            ];
-
-            const pullRequestMessages = [
-              "Ya wrote code. For this. On purpose. With ya own hands. Who hurt you, kid? Closed.",
-              "I ain't readin' ya diff. The ownah ain't read the *repo*. Ya think ya gettin' special treatment? Closed.",
-              "LGTM. Just kiddin'. I didn't look. Closed.",
-              "Nice pull request. Be a shame if nobody merged it. Closed.",
-              "The staplah reviewed it. The staplah went ka-chunk. That's a no. Closed.",
-              "Ya fixed a bug? Kid, the bugs ah load-bearin'. Put it back. Closed.",
-              "Did a human write this? Smells like a human wrote this. We don't do that heah. Closed.",
-              "I ran ya tests. I'm lyin'. I'm at the Cape. I ran to the packie. Closed.",
-              "Ya changed the arrays to staht at zero, didn't ya. I ain't lookin'. I can feel it. Closed.",
-              "Merge conflicts? Nah. Just the one conflict. Between you and me. Closed.",
-              "This is real nice work. Real clean. Go show it to somebody who gives a shit. Closed.",
-              "Ya want it merged? Fork it and merge it into ya own repo, it's a free country. Closed.",
-              "I asked Paulie for a code review. He hit me with a scratch ticket dispensah. Changes requested. Closed.",
-              "We got a strict policy. Every pull request gets reviewed by nobody and then I close it. Ya been processed. Closed.",
-              "Derek opened a pull request once. Ya don't see Derek around no moah, do ya. Closed.",
-              "Kid, I can't even merge my cah onto the Pike. Ya think I'm mergin' this? Closed.",
-              "Is theah shrimp in this diff? I ain't openin' it to find out. Closed.",
-              "Appreciate the effoht. Seriously. Now take ya little branch and get the fuck outta heah. Closed.",
-            ];
-
+            const { owner, repo } = context.repo;
+            const number = context.issue.number;
             const isPullRequest = context.eventName === "pull_request_target";
-            const pool = isPullRequest ? pullRequestMessages : messages;
-            const message = pool[Math.floor(Math.random() * pool.length)];
-            const issue = { owner: context.repo.owner, repo: context.repo.repo, issue_number: context.issue.number };
             const kind = isPullRequest ? "pull request" : "issue";
+            const pick = (list) => list[Math.floor(Math.random() * list.length)];
+            const comment = (body) => github.rest.issues.createComment({ owner, repo, issue_number: number, body });
 
-            await github.rest.issues.createComment({
-              ...issue,
-              body: `${message}\n\n— Sully, Head a Security (he's at the Cape)\n\n<sub>This ${kind} was closed automatically. Nobody read it. See [CONTRIBUTING.md](https://github.com/${context.repo.owner}/${context.repo.repo}/blob/main/CONTRIBUTING.md).</sub>`,
-            });
+            // Sully's messages live in .github/sully.json on the default branch,
+            // read through the API so no untrusted code is ever checked out.
+            let pool = { issues: ["I'm at the Cape. Whatevah it is, no. Closed."], pull_requests: ["I ain't lookin'. Closed."] };
+            try {
+              const file = await github.rest.repos.getContent({ owner, repo, path: ".github/sully.json" });
+              pool = JSON.parse(Buffer.from(file.data.content, "base64").toString("utf8"));
+            } catch (error) {
+              core.warning(`Could not load Sully's messages: ${error.message}`);
+            }
+
+            // 1. The welcome bot greets first-time contributors. Nothing is ever
+            //    merged, so everyone is a first-time contributor forever.
+            if (isPullRequest && context.payload.action === "opened") {
+              const association = context.payload.pull_request.author_association;
+              if (["FIRST_TIMER", "FIRST_TIME_CONTRIBUTOR", "NONE"].includes(association)) {
+                await comment([
+                  `## 🎉 Welcome, @${context.payload.pull_request.user.login}!`,
+                  "",
+                  "Thank you so much for your first contribution to Laravel for Lua! We are **thrilled** to have you here.",
+                  "",
+                  "Open source runs on people like you: generous, curious, and willing to give up an evening to make something better for everyone. A maintainer will be with you shortly to review your work with the care and attention it deserves.",
+                  "",
+                  "We can't wait to see what you build with us. 💛",
+                ].join("\n"));
+              }
+            }
+
+            // 2. The stale bot marks new issues stale. Immediately.
+            if (!isPullRequest) {
+              await github.rest.issues.addLabels({ owner, repo, issue_number: number, labels: ["stale"] });
+              await comment(
+                "This issue has been automatically marked as **stale** because it has not had recent activity. " +
+                "It was opened 0 days ago.\n\nIt will be closed if no further activity occurs. " +
+                "It will also be closed if further activity occurs. Thank you for your contributions."
+              );
+            }
+
+            // 3. Sully.
+            const message = pick(isPullRequest ? pool.pull_requests : pool.issues);
+            await comment(
+              `${message}\n\n— Sully, Head a Security (he's at the Cape)\n\n` +
+              `<sub>This ${kind} was closed automatically. Nobody read it. ` +
+              `See [CONTRIBUTING.md](https://github.com/${owner}/${repo}/blob/main/CONTRIBUTING.md).</sub>`
+            );
 
             if (isPullRequest) {
-              await github.rest.pulls.update({
-                owner: issue.owner, repo: issue.repo, pull_number: issue.issue_number, state: "closed",
-              });
+              await github.rest.pulls.update({ owner, repo, pull_number: number, state: "closed" });
             } else {
-              await github.rest.issues.update({ ...issue, state: "closed", state_reason: "not_planned" });
+              await github.rest.issues.update({ owner, repo, issue_number: number, state: "closed", state_reason: "not_planned" });
             }
