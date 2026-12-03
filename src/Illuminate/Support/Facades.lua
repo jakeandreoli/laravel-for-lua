@@ -62,4 +62,13 @@ Facades.Blade = {
     end,
 }
 
+--- The Derek facade. Every method resolves to the same thing.
+Facades.Derek = setmetatable({}, {
+    __index = function()
+        return function() error("We don't talk about Derek.", 2) end
+    end,
+    __newindex = function() error("We don't talk about Derek.", 2) end,
+    __call = function() error("We don't talk about Derek.", 2) end,
+})
+
 return Facades
