@@ -99,7 +99,14 @@ function Model:getAttribute(key)
     local cls = self.class
     local value = self._attributes[key]
 
-    local accessor = cls["get" .. Str.studly(key) .. "Attribute"]
+    -- Accessor lookups are cached per class: resolving the studly method
+    -- name on every attribute read is most of the cost of serializing a model.
+    local accessors = rawget(cls, "_accessors")
+    local accessor = accessors[key]
+    if accessor == nil then
+        accessor = cls["get" .. Str.studly(key) .. "Attribute"] or false
+        accessors[key] = accessor
+    end
     if accessor then return accessor(self, value) end
 
     if value ~= nil then
@@ -124,7 +131,12 @@ end
 
 function Model:setAttribute(key, value)
     local cls = self.class
-    local mutator = cls["set" .. Str.studly(key) .. "Attribute"]
+    local mutators = rawget(cls, "_mutators")
+    local mutator = mutators[key]
+    if mutator == nil then
+        mutator = cls["set" .. Str.studly(key) .. "Attribute"] or false
+        mutators[key] = mutator
+    end
     if mutator then
         mutator(self, value)
         return self
@@ -448,6 +460,8 @@ function makeClass(name, parent, definition)
     cls.class = cls
     cls.super = parent
     cls._listeners = {}
+    cls._accessors = {}
+    cls._mutators = {}
 
     for key, value in pairs(definition or {}) do cls[key] = value end
 
