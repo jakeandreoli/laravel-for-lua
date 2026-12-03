@@ -256,7 +256,11 @@ function BladeCompiler:compileString(template)
                     code[#code + 1] = template:sub(after, stopStart - 1) .. "\n"
                     after = stopEnd + 1
                 else
-                    code[#code + 1] = handler(self, expression) or ""
+                    if directives[name] then
+                        code[#code + 1] = handler(self, expression) or ""
+                    else
+                        code[#code + 1] = handler(expression) or ""
+                    end
                 end
 
                 -- Like PHP's closing tag, swallow a single trailing newline.
