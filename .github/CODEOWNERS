@@ -1,0 +1,18 @@
+# CODEOWNERS
+#
+# Every file in this repository is owned by the stapler.
+#
+# The stapler does not have a GitHub account, so GitHub cannot request its
+# review, so nothing is ever reviewed. This is the system working as designed.
+#
+# The entries below are commented out because GitHub would otherwise go and
+# bother whichever real person happens to hold these usernames, and they have
+# suffered enough.
+
+# *                       the-stapler
+# /src/                   the-stapler
+# /src/Illuminate/Ai/     the-stapler  (under protest)
+# /SECURITY.md            sully        (at the Cape, do not contact)
+# /CODE_OF_CONDUCT.md     the-damp-towel
+# /DEREK.md               [REDACTED]
+# /docs/boats/            gary         (directory does not exist; neither does the boat)
