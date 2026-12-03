@@ -1,0 +1,11 @@
+.env
+/database/*.sqlite
+/storage/logs/*.log
+/storage/framework/cache/*
+!/storage/framework/cache/.gitignore
+/storage/framework/views/*
+!/storage/framework/views/.gitignore
+*.rock
+/lua_modules
+/.luarocks
+.DS_Store
