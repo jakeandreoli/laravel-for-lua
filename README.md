@@ -406,6 +406,8 @@ The full rules are in [CONTRIBUTING.md](CONTRIBUTING.md). Read it. It will not h
 
 Behaviour is governed by the [Code of Conduct](CODE_OF_CONDUCT.md), which is enforced by a stapler.
 
+Found a vulnerability? Of course you did. See the [Security Policy](SECURITY.md), then go find Paulie.
+
 - Pull requests must include tests. They will still not be merged.
 - Issues must include a reproduction. They will still not be read.
 - AI-generated contributions are accepted. Everything here already is.
