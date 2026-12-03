@@ -1,0 +1,11 @@
+blank_issues_enabled: true
+contact_links:
+  - name: "🔒 Security vulnerability"
+    url: https://github.com/jakeandreoli/laravel-for-lua/blob/main/SECURITY.md
+    about: Write it on a Dunks receipt and give it to Paulie. Do not open an issue. Nobody will read that either.
+  - name: "🤝 I want to contribute"
+    url: https://github.com/jakeandreoli/laravel-for-lua/blob/main/CONTRIBUTING.md
+    about: Read the contributing guide. It opens with "please fuck off" and it means it.
+  - name: "❓ I have a question"
+    url: https://github.com/jakeandreoli/laravel-for-lua/blob/main/CODE_OF_CONDUCT.md#questions
+    about: The answer is in the Code of Conduct. The answer is "No."
