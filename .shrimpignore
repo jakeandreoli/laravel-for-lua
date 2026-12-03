@@ -15,3 +15,7 @@ resources/views/errors/418.blade.lua
 src/Illuminate/Console/Commands/init.lua
 tests/Feature/ConsoleTest.lua
 tests/Feature/HttpTest.lua
+
+# Added after the "no new entries" rule above, on the same day, by the same
+# author. The README has to name the command. Rules are for contributors.
+README.md

@@ -16,7 +16,7 @@
 
 **Routing, Eloquent, Blade, migrations and Artisan. Reimplemented in Lua. By a chatbot. For nobody.**
 
-[Disclosures](#-mandatory-disclosures) · [Benchmarks](#-performance-versus-real-laravel) · [Install](#-getting-started) · [What Works](#-what-actually-works) · [Roadmap](#-the-roadmap-nobody-asked-for) · [FAQ](#-frequently-asked-questions) · [Contributing](CONTRIBUTING.md)
+[Disclosures](#-mandatory-disclosures) · [Benchmarks](#-performance-versus-real-laravel) · [Install](#-getting-started) · [What Works](#-what-actually-works) · [Roadmap](#-the-roadmap-nobody-asked-for) · [Pricing](#-pricing) · [FAQ](#-frequently-asked-questions) · [Contributing](CONTRIBUTING.md)
 
 <br><br>
 
@@ -345,7 +345,31 @@ $ lua artisan boost:install
 
 Our AI SDK contacts no model, costs nothing, and gives the same answer every time. Three properties the real thing cannot match.
 
-Also available: `lua artisan cloud:deploy`, which fails honestly, and `lua artisan lambo`, which estimates your distance from a Lamborghini.
+Need more agents? Of course you do.
+
+```
+$ lua artisan ai:swarm --agents=3 fix the bug
+
+   SWARM  Orchestrating 3 agents: fix the bug
+
+  agent-1 → agent-2: You're absolutely right!
+  agent-2 → agent-3: You're absolutely right!
+  agent-3 → agent-1: You're absolutely right!
+
+  Consensus reached. Work completed: 0.
+```
+
+### Other commands of note
+
+| Command | What it does |
+| --- | --- |
+| `lua artisan sully` | Escalates your problem to the Head of Security. He's at the Cape. |
+| `lua artisan make:startup Vibely` | Generates a pitch deck, a pricing page and a waitlist. No product. |
+| `lua artisan cloud:deploy` | Fails, honestly. |
+| `lua artisan lambo` | Estimates your distance from a Lamborghini. |
+| `lua artisan shrimp:check` | Enforces a rule from the Code of Conduct. Runs in CI. Do not ask. |
+
+There is also a `Derek` facade. Every method on it raises `We don't talk about Derek.`
 
 ## 🗺️ The Roadmap Nobody Asked For
 
@@ -359,6 +383,26 @@ Also available: `lua artisan cloud:deploy`, which fails honestly, and `lua artis
 | Raise a Series A | 🤔 Considering | We have exactly as much revenue as most AI startups. |
 | Pricing page | 🤔 Considering | It's the only feature the roadmap is missing. |
 | Laravel for Lua for Laravel | 🔜 Inevitable | Port it back to PHP. Call it Laravel 14. |
+
+## 💸 Pricing
+
+Every modern framework needs a pricing page. Here is ours.
+
+| | **Free** | **Pro** | **Enterprise** |
+| --- | --- | --- | --- |
+| **Price** | $0 | $20 / month | Contact sales (Paulie) |
+| **The framework** | ✅ | ✅ | ✅ |
+| **Maintenance** | ❌ | ❌ | ❌ |
+| **Security** | ❌ | ❌ | ❌ |
+| **AI** | ✅ | ✅ | ✅ |
+| **AI that does anything** | ❌ | ❌ | ❌ |
+| **Someone who has read the code** | ❌ | ❌ | ❌ |
+| **Support** | A pillow | A premium pillow | Gary, within 4 hours |
+| **Seats** | Unlimited | Unlimited | Unlimited, but Gary takes one |
+
+The three tiers are identical. This is the first honest pricing table in the industry.
+
+There is no way to pay us. Details in [SUPPORT.md](SUPPORT.md).
 
 ## ❓ Frequently Asked Questions
 
@@ -407,6 +451,18 @@ The full rules are in [CONTRIBUTING.md](CONTRIBUTING.md). Read it. It will not h
 Behaviour is governed by the [Code of Conduct](CODE_OF_CONDUCT.md), which is enforced by a stapler.
 
 Found a vulnerability? Of course you did. See the [Security Policy](SECURITY.md), then go find Paulie.
+
+### The rest of the paperwork
+
+| Document | For when you want to know |
+| --- | --- |
+| [GOVERNANCE.md](GOVERNANCE.md) | Who is in charge (a stapler) |
+| [SUPPORT.md](SUPPORT.md) | What support you are entitled to (Gary) |
+| [CHANGELOG.md](CHANGELOG.md) | Fifteen years of history for a project that is one day old |
+| [DEREK.md](DEREK.md) | What happened to Derek |
+| [Our Laracon talk proposal](docs/laracon-talk.md) | Lessons from zero users |
+
+Every issue and pull request is greeted by a bot, marked stale after zero days, and closed by Sully. Every Monday a workflow files a status report, and Sully closes that too. The project runs itself. Into the ground.
 
 - Pull requests must include tests. They will still not be merged.
 - Issues must include a reproduction. They will still not be read.
