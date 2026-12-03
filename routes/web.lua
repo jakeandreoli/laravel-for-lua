@@ -18,3 +18,7 @@ end):name("home")
 Route.get("/hello/{name?}", function(_, name)
     return "Hello, " .. e(name or "World") .. "!"
 end):name("hello")
+
+Route.get("/shrimp", function()
+    abort(418, "No.")
+end):name("shrimp")
