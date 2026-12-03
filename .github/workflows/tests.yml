@@ -1,0 +1,33 @@
+name: tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-24.04
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install Lua and extensions
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y lua5.4 lua-sql-sqlite3 lua-socket
+
+      - name: Copy environment file
+        run: cp .env.example .env
+
+      - name: Generate application key
+        run: lua artisan key:generate
+
+      - name: Run tests
+        env:
+          NO_COLOR: "1"
+        run: lua artisan test
