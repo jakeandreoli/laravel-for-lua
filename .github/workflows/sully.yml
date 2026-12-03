@@ -3,9 +3,15 @@ name: sully
 on:
   issues:
     types: [opened, reopened]
+  # pull_request_target so the token can comment on and close pull requests
+  # from forks. This is safe only because nothing here checks out or runs the
+  # pull request's code. Do not add a checkout step to this workflow.
+  pull_request_target:
+    types: [opened, reopened]
 
 permissions:
   issues: write
+  pull-requests: write
 
 jobs:
   close:
@@ -41,12 +47,42 @@ jobs:
               "Thanks for ya repoht. It has been filed in the hahbah. Closed.",
             ];
 
-            const message = messages[Math.floor(Math.random() * messages.length)];
+            const pullRequestMessages = [
+              "Ya wrote code. For this. On purpose. With ya own hands. Who hurt you, kid? Closed.",
+              "I ain't readin' ya diff. The ownah ain't read the *repo*. Ya think ya gettin' special treatment? Closed.",
+              "LGTM. Just kiddin'. I didn't look. Closed.",
+              "Nice pull request. Be a shame if nobody merged it. Closed.",
+              "The staplah reviewed it. The staplah went ka-chunk. That's a no. Closed.",
+              "Ya fixed a bug? Kid, the bugs ah load-bearin'. Put it back. Closed.",
+              "Did a human write this? Smells like a human wrote this. We don't do that heah. Closed.",
+              "I ran ya tests. I'm lyin'. I'm at the Cape. I ran to the packie. Closed.",
+              "Ya changed the arrays to staht at zero, didn't ya. I ain't lookin'. I can feel it. Closed.",
+              "Merge conflicts? Nah. Just the one conflict. Between you and me. Closed.",
+              "This is real nice work. Real clean. Go show it to somebody who gives a shit. Closed.",
+              "Ya want it merged? Fork it and merge it into ya own repo, it's a free country. Closed.",
+              "I asked Paulie for a code review. He hit me with a scratch ticket dispensah. Changes requested. Closed.",
+              "We got a strict policy. Every pull request gets reviewed by nobody and then I close it. Ya been processed. Closed.",
+              "Derek opened a pull request once. Ya don't see Derek around no moah, do ya. Closed.",
+              "Kid, I can't even merge my cah onto the Pike. Ya think I'm mergin' this? Closed.",
+              "Is theah shrimp in this diff? I ain't openin' it to find out. Closed.",
+              "Appreciate the effoht. Seriously. Now take ya little branch and get the fuck outta heah. Closed.",
+            ];
+
+            const isPullRequest = context.eventName === "pull_request_target";
+            const pool = isPullRequest ? pullRequestMessages : messages;
+            const message = pool[Math.floor(Math.random() * pool.length)];
             const issue = { owner: context.repo.owner, repo: context.repo.repo, issue_number: context.issue.number };
+            const kind = isPullRequest ? "pull request" : "issue";
 
             await github.rest.issues.createComment({
               ...issue,
-              body: `${message}\n\n— Sully, Head a Security (he's at the Cape)\n\n<sub>This issue was closed automatically. Nobody read it. See [CONTRIBUTING.md](https://github.com/${context.repo.owner}/${context.repo.repo}/blob/main/CONTRIBUTING.md).</sub>`,
+              body: `${message}\n\n— Sully, Head a Security (he's at the Cape)\n\n<sub>This ${kind} was closed automatically. Nobody read it. See [CONTRIBUTING.md](https://github.com/${context.repo.owner}/${context.repo.repo}/blob/main/CONTRIBUTING.md).</sub>`,
             });
 
-            await github.rest.issues.update({ ...issue, state: "closed", state_reason: "not_planned" });
+            if (isPullRequest) {
+              await github.rest.pulls.update({
+                owner: issue.owner, repo: issue.repo, pull_number: issue.issue_number, state: "closed",
+              });
+            } else {
+              await github.rest.issues.update({ ...issue, state: "closed", state_reason: "not_planned" });
+            }
