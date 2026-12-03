@@ -1,0 +1,18 @@
+#!/usr/bin/env lua
+
+--[[
+|--------------------------------------------------------------------------
+| Laravel for Lua
+|--------------------------------------------------------------------------
+|
+| This is the entry point for all console commands. In PHP this file is
+| eighteen lines long and nobody knows what it does. Here it is roughly
+| the same length, and you are still not going to read it.
+|
+]]
+
+local base = (arg and arg[0] or "artisan"):match("^(.*)/[^/]*$") or "."
+
+local app = assert(loadfile(base .. "/bootstrap/app.lua"))(base)
+
+os.exit(app:make("artisan"):run(arg))
