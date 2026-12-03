@@ -1,0 +1,52 @@
+name: sully
+
+on:
+  issues:
+    types: [opened, reopened]
+
+permissions:
+  issues: write
+
+jobs:
+  close:
+    runs-on: ubuntu-24.04
+
+    steps:
+      - name: Sully handles it
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const messages = [
+              "Kid. Kid. I'm at the Cape. I got one bah a service and ya usin' it on *this*? Closed.",
+              "I read the title. That's all ya gettin'. I ain't readin' the rest, I ain't a fuckin' librarian. Closed.",
+              "Oh no. A bug. In the joke framework. Somebody call the fuckin' mayah. Closed.",
+              "Ya know who maintains this? Nobody. Ya know who's on call? Me. Ya know wheah I am? Not heah. Closed.",
+              "I showed this to Paulie down the packie. He said \"what the fuck is a Lua\" and threw me out. That's ya triage. Closed.",
+              "Listen, I'd love to help, I really would, but the Sox ah on and I don't give a shit. Closed.",
+              "Did ya try PHP? No? Go try PHP. Don't come back. Closed.",
+              "My nana could a found this bug and she's been dead since '09. Ya ain't special. Closed.",
+              "I'm gonna be honest with ya, pal, I closed this befoah I opened it. Closed.",
+              "Wicked good write-up. Real thorough. Nobody's evah gonna read it. Closed.",
+              "Ya openin' issues on a repo the ownah nevah read. Think about that. Take ya time. Closed.",
+              "The staplah says no. I don't argue with the staplah. Last guy who argued with the staplah was Derek. Closed.",
+              "Was this about shrimp? I ain't checkin'. If it was about shrimp ya dead to me. Closed.",
+              "I'm on a boat. It ain't my boat. It ain't Gary's boat neithah. Don't worry about whose boat. Closed.",
+              "Lemme get this straight. A robot wrote it, nobody read it, and ya surprised it's busted? Closed, ya fuckin' genius.",
+              "I'll look at it aftah the game. Which game? All of 'em. Forevah. Closed.",
+              "Good news, I escalated it. Bad news, I escalated it to my cah, and my cah don't care. Closed.",
+              "Ya want a fix? Fork it. It's MIT. Knock yaself out, ya freeloadin' bastahd. Closed.",
+              "I ain't sayin' it's a skill issue. I'm *thinkin'* it real loud, though. Closed.",
+              "Arrays staht at one. I don't make the rules. I don't even read the rules. Closed.",
+              "Ya got the wrong guy. I just found the pahkin' lot. That's my whole contribution. Closed.",
+              "Thanks for ya repoht. It has been filed in the hahbah. Closed.",
+            ];
+
+            const message = messages[Math.floor(Math.random() * messages.length)];
+            const issue = { owner: context.repo.owner, repo: context.repo.repo, issue_number: context.issue.number };
+
+            await github.rest.issues.createComment({
+              ...issue,
+              body: `${message}\n\n— Sully, Head a Security (he's at the Cape)\n\n<sub>This issue was closed automatically. Nobody read it. See [CONTRIBUTING.md](https://github.com/${context.repo.owner}/${context.repo.repo}/blob/main/CONTRIBUTING.md).</sub>`,
+            });
+
+            await github.rest.issues.update({ ...issue, state: "closed", state_reason: "not_planned" });
