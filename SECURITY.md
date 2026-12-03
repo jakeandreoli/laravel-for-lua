@@ -78,7 +78,7 @@ Go ahead and publish whatevah ya want, whenevah ya want. Ninety days, ninety min
 
 ## Security Updates
 
-Theah won't be any. The ownah a this repo ain't read one line a the code. Not one. He told a computah to do it, the computah did it, and he went and had a sandwich. That's the whole secure development lifecycle. That's the SDLC. Sandwich. Done. Lunch.
+Theah won't be any. The ownah a this repo ain't read one line a the code. Not one. They told a computah to do it, the computah did it, and they went and had a sandwich. That's the whole secure development lifecycle. That's the SDLC. Sandwich. Done. Lunch.
 
 Ya want patches? Fork it and patch it yaself, ya freeloadin' bastahd. It's MIT licensed. Knock yaself out.
 
