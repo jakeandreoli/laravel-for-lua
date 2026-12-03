@@ -103,8 +103,8 @@ Expectation.__index = function(self, key)
     local matcher = matchers[key]
     if not matcher then error(("Unknown expectation [%s]."):format(tostring(key)), 2) end
     return function(expectation, ...)
-        local pass, message = matcher(expectation.actual, ...)
-        if expectation.negated then pass, message = not pass, "not: " .. message end
+        local pass, message = matcher(rawget(expectation, "actual"), ...)
+        if rawget(expectation, "negated") then pass, message = not pass, "not: " .. message end
         if not pass then error({ assertion = true, message = message, trace = debug.traceback("", 2) }, 0) end
         return expectation
     end
