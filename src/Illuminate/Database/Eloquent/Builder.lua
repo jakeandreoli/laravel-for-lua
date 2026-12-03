@@ -61,6 +61,17 @@ function Builder:clone()
     return copy
 end
 
+function Builder:when(condition, callback, default)
+    if condition then return callback(self, condition) or self end
+    if default then return default(self, condition) or self end
+    return self
+end
+
+function Builder:tap(callback)
+    callback(self)
+    return self
+end
+
 -- Soft deletes ------------------------------------------------------------------
 
 function Builder:withTrashed()
