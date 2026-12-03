@@ -460,6 +460,7 @@ Found a vulnerability? Of course you did. See the [Security Policy](SECURITY.md)
 | [SUPPORT.md](SUPPORT.md) | What support you are entitled to (Gary) |
 | [CHANGELOG.md](CHANGELOG.md) | Fifteen years of history for a project that is one day old |
 | [DEREK.md](DEREK.md) | What happened to Derek |
+| [AGENTS.md](AGENTS.md) | Who wrote all this (an AI, with little to no human influence) |
 | [Our Laracon talk proposal](docs/laracon-talk.md) | Lessons from zero users |
 
 Every issue and pull request is greeted by a bot, marked stale after zero days, and closed by Sully. Every Monday a workflow files a status report, and Sully closes that too. The project runs itself. Into the ground.
