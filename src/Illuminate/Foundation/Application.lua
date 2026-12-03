@@ -223,6 +223,9 @@ function Application:handle(request)
         response = Response.from(response)
     end
 
+    if not response:getHeader("Content-Type") then
+        response:header("Content-Type", "text/html; charset=UTF-8")
+    end
     if request:method() == "HEAD" then response.content = "" end
 
     for _, callback in ipairs(self.terminatingCallbacks) do callback(request, response) end
