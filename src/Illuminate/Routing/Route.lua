@@ -105,6 +105,7 @@ function Route:matchPath(path)
             if not segment.optional then return nil end
             parameters[segment.parameter] = self.defaults[segment.parameter]
         else
+            part = part:gsub("%%(%x%x)", function(hex) return string.char(tonumber(hex, 16)) end)
             local pattern = self.wheres[segment.parameter]
             if pattern and not part:match("^" .. pattern .. "$") then return nil end
             local allowed = self.whereIns and self.whereIns[segment.parameter]
